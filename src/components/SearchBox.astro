@@ -1,0 +1,83 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const placeholder = lang === 'zh' ? '搜索文章标题或正文…' : 'Search posts…';
+const empty = lang === 'zh' ? '没有找到匹配的内容。' : 'Nothing matched.';
+---
+
+<div class="search" data-pagefind-ignore>
+  <input
+    class="search-input"
+    type="search"
+    id="site-search"
+    placeholder={placeholder}
+    aria-label={placeholder}
+    autocomplete="off"
+  />
+  <ul class="search-results" id="site-search-results" data-empty={empty}></ul>
+</div>
+
+<script is:inline>
+  (function () {
+    var input = document.getElementById('site-search');
+    var list = document.getElementById('site-search-results');
+    if (!input || !list) return;
+
+    var pagefind = null;
+    var loading = null;
+
+    function load() {
+      if (!loading) {
+        var url = '/pagefind/pagefind.js';
+        loading = import(/* @vite-ignore */ url).then(function (pf) {
+          pagefind = pf;
+          return pf.init ? pf.init() : null;
+        });
+      }
+      return loading;
+    }
+
+    var timer = null;
+    input.addEventListener('input', function () {
+      clearTimeout(timer);
+      var q = input.value.trim();
+      timer = setTimeout(function () {
+        if (q.length < 1) {
+          list.innerHTML = '';
+          return;
+        }
+        load()
+          .then(function () {
+            return pagefind.search(q);
+          })
+          .then(function (res) {
+            return Promise.all(res.results.slice(0, 6).map(function (r) { return r.data(); }));
+          })
+          .then(function (items) {
+            if (!items.length) {
+              list.innerHTML = '<li class="search-empty">' + list.dataset.empty + '</li>';
+              return;
+            }
+            list.innerHTML = items
+              .map(function (d) {
+                var title = (d.meta && d.meta.title) || d.url;
+                var excerpt = d.excerpt || '';
+                return (
+                  '<li><a href="' + d.url + '"><span class="search-title">' + title +
+                  '</span><span class="search-excerpt">' + excerpt + '</span></a></li>'
+                );
+              })
+              .join('');
+          })
+          .catch(function () {
+            list.innerHTML = '';
+          });
+      }, 180);
+    });
+  })();
+</script>

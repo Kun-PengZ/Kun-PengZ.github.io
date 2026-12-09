@@ -8,6 +8,7 @@
 
 - **Astro 6**：静态站点生成，默认零 JS
 - **Markdown + Content Collections**：文章与成果都是 `.md`，frontmatter 由 schema 校验，写错字段构建直接报错
+- **Pagefind**：构建后生成静态搜索索引，博客页可全文检索（含中文分词）
 - **GitHub Actions**：推送到 `main` 自动构建发布
 - 设计：暖纸底 + 墨绿强调 + 衬线标题，跟随系统深浅色，带打印样式
 

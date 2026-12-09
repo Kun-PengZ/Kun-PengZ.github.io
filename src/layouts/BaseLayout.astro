@@ -86,7 +86,7 @@ const person = {
   </head>
   <body>
     <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
-    <header class="site-header">
+    <header class="site-header" data-pagefind-ignore>
       <div class="header-inner">
         <a class="brand" href={`/${lang}/`}>
           {lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang'}<span class="brand-suffix"
@@ -134,11 +134,11 @@ const person = {
       </div>
     </header>
 
-    <main id="main" class:list={['container', { wide }]}>
+    <main id="main" class:list={['container', { wide }]} data-pagefind-body>
       <slot />
     </main>
 
-    <footer class="site-footer">
+    <footer class="site-footer" data-pagefind-ignore>
       <div class="footer-inner">
         <span>© {new Date().getFullYear()} {lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang'}</span>
         <span>{dict.footerBuilt}</span>

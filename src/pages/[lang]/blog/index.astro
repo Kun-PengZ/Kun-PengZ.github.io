@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PostCard from '../../../components/PostCard.astro';
+import SearchBox from '../../../components/SearchBox.astro';
 import { t, type Lang } from '../../../i18n/ui';
 import { getPosts } from '../../../lib/content';
 
@@ -30,6 +31,8 @@ const title = lang === 'zh' ? '博客' : 'Blog';
       }
     </p>
   </div>
+
+  <SearchBox lang={lang} />
 
   {
     posts.length > 0 ? (
