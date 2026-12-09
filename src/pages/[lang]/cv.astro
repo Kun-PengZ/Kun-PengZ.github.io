@@ -1,0 +1,79 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { education, projects, skills } from '../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const title = lang === 'zh' ? '简历' : 'CV';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · ${dict.siteTitle}`}
+  canonicalPath={`/${lang}/cv/`}
+  alternatePath={`/${lang === 'zh' ? 'en' : 'zh'}/cv/`}
+>
+  <div class="article-head">
+    <h1>{title}</h1>
+    <p class="article-meta">
+      {lang === 'zh' ? '张坤鹏 · 生物信息分析 · 作物基因组' : 'Kunpeng Zhang · Bioinformatics · Crop Genomics'}
+    </p>
+  </div>
+
+  <section class="cv-section">
+    <h2>{dict.education}</h2>
+    {
+      education.map((item) => (
+        <div class="entry">
+          <div class="entry-period">{item.period[lang]}</div>
+          <div>
+            <div class="entry-title">{item.school[lang]}</div>
+            <div class="entry-sub">{item.degree[lang]}</div>
+            <ul class="entry-list">
+              <li>{item.note[lang]}</li>
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="cv-section">
+    <h2>{dict.experience}</h2>
+    {
+      projects.map((item) => (
+        <div class="entry">
+          <div class="entry-period">{item.period[lang]}</div>
+          <div>
+            <div class="entry-title">{item.title[lang]}</div>
+            <div class="entry-sub">{item.meta[lang]}</div>
+            <ul class="entry-list">
+              {item.points[lang].map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="cv-section">
+    <h2>{dict.skills}</h2>
+    <div class="skill-grid">
+      {
+        skills.map((skill) => (
+          <div class="skill">
+            <h3>{skill.title[lang]}</h3>
+            <p>{skill.body[lang]}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

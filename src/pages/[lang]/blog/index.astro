@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import { t, type Lang } from '../../../i18n/ui';
+import { getPosts } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const posts = await getPosts(lang);
+const title = lang === 'zh' ? '博客' : 'Blog';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · ${dict.siteTitle}`}
+  canonicalPath={`/${lang}/blog/`}
+  alternatePath={`/${lang === 'zh' ? 'en' : 'zh'}/blog/`}
+>
+  <div class="article-head">
+    <h1>{title}</h1>
+    <p class="article-meta">
+      {
+        lang === 'zh'
+          ? '研究笔记、工具教程与一些随笔。'
+          : 'Research notes, tool walkthroughs, and occasional essays.'
+      }
+    </p>
+  </div>
+
+  {
+    posts.length > 0 ? (
+      <div class="cards two">
+        {posts.map((post) => (
+          <PostCard post={post} lang={lang} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">{dict.noPosts}</p>
+    )
+  }
+</BaseLayout>

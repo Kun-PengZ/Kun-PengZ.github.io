@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/ui';
+import { kindLabel, slugOf, type Research } from '../lib/content';
+
+interface Props {
+  item: Research;
+  lang: Lang;
+  compact?: boolean;
+}
+
+const { item, lang, compact = false } = Astro.props;
+const href = `/${lang}/research/${slugOf(item)}/`;
+---
+
+<a class="card" href={href}>
+  <span class="card-kicker">{kindLabel[lang][item.data.kind]}</span>
+  <span class="card-title">{item.data.title}</span>
+  {!compact && <span class="card-desc">{item.data.summary}</span>}
+  <span class="card-meta">
+    {item.data.period && <span>{item.data.period}</span>}
+    {item.data.tags.slice(0, 3).map((tag) => <span>#{tag}</span>)}
+  </span>
+</a>

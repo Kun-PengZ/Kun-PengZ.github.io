@@ -1,0 +1,19 @@
+# build output
+dist/
+.astro/
+
+# dependencies
+node_modules/
+.npm-cache/
+
+# local tooling & secrets
+tools/
+.ssh/
+.env
+
+# source materials (private: CV, thesis, personal notes)
+_sources/
+
+# macOS
+.DS_Store
+.gh-config/

@@ -1,0 +1,45 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ResearchCard from '../../../components/ResearchCard.astro';
+import { t, type Lang } from '../../../i18n/ui';
+import { getResearch } from '../../../lib/content';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const items = await getResearch(lang);
+const title = lang === 'zh' ? '成果' : 'Research';
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · ${dict.siteTitle}`}
+  canonicalPath={`/${lang}/research/`}
+  alternatePath={`/${lang === 'zh' ? 'en' : 'zh'}/research/`}
+>
+  <div class="article-head">
+    <h1>{title}</h1>
+    <p class="article-meta">
+      {
+        lang === 'zh'
+          ? '学位论文、科研项目与开源产出。论文发表后会在这里单独分区。'
+          : 'Thesis, research projects and open-source work. Publications will get their own section here.'
+      }
+    </p>
+  </div>
+
+  {
+    items.length > 0 ? (
+      <div class="cards">
+        {items.map((item) => (
+          <ResearchCard item={item} lang={lang} />
+        ))}
+      </div>
+    ) : (
+      <p class="empty">{dict.noResearch}</p>
+    )
+  }
+</BaseLayout>

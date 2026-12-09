@@ -1,0 +1,25 @@
+---
+import type { Lang } from '../i18n/ui';
+import { formatDate, slugOf, type Post } from '../lib/content';
+
+interface Props {
+  post: Post;
+  lang: Lang;
+}
+
+const { post, lang } = Astro.props;
+const href = `/${lang}/blog/${slugOf(post)}/`;
+---
+
+<a class="card" href={href}>
+  <span class="card-kicker">{post.data.tags[0] ?? (lang === 'zh' ? '随笔' : 'Notes')}</span>
+  <span class="card-title">{post.data.title}</span>
+  {
+    post.data.description && (
+      <span class="card-desc">{post.data.description}</span>
+    )
+  }
+  <span class="card-meta">
+    <time datetime={post.data.pubDate.toISOString()}>{formatDate(post.data.pubDate, lang)}</time>
+  </span>
+</a>

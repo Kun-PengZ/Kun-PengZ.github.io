@@ -1,0 +1,166 @@
+---
+import '../styles/global.css';
+import { t, type Lang, ui } from '../i18n/ui';
+import { site } from '../data/site';
+
+interface Props {
+  lang: Lang;
+  title?: string;
+  description?: string;
+  canonicalPath: string;
+  alternatePath?: string;
+  wide?: boolean;
+}
+
+const {
+  lang,
+  title,
+  description,
+  canonicalPath,
+  alternatePath,
+  wide = false,
+} = Astro.props;
+
+const dict = t(lang);
+const pageTitle = title ? `${title}` : dict.siteTitle;
+const desc = description ?? dict.siteDesc;
+const canonical = new URL(canonicalPath, site.url).href;
+const alternate = alternatePath ? new URL(alternatePath, site.url).href : null;
+const ogLocale = lang === 'zh' ? 'zh_CN' : 'en_US';
+const otherLocale = lang === 'zh' ? 'en_US' : 'zh_CN';
+
+const person = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang',
+  alternateName: lang === 'zh' ? 'Kunpeng Zhang' : '张坤鹏',
+  url: site.url,
+  affiliation: {
+    '@type': 'Organization',
+    name:
+      lang === 'zh'
+        ? '华中农业大学'
+        : 'Huazhong Agricultural University',
+  },
+  email: `mailto:${site.email}`,
+  sameAs: [site.github],
+};
+---
+
+<!doctype html>
+<html lang={lang === 'zh' ? 'zh-CN' : 'en'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang'} />
+    <link rel="canonical" href={canonical} />
+    {alternate && <link rel="alternate" hreflang={lang === 'zh' ? 'en' : 'zh'} href={alternate} />}
+    {alternate && <link rel="alternate" hreflang={lang === 'zh' ? 'zh' : 'en'} href={canonical} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={ui[lang].siteTitle} />
+    <meta property="og:locale" content={ogLocale} />
+    {alternate && <meta property="og:locale:alternate" content={otherLocale} />}
+    <meta property="og:image" content={`${site.url}/og-image.png`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={`${site.url}/og-image.png`} />
+    <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101211" media="(prefers-color-scheme: dark)" />
+    <link rel="alternate" type="application/rss+xml" title={ui[lang].siteTitle} href={`/${lang}/rss.xml`} />
+    <script type="application/ld+json" set:html={JSON.stringify(person)} />
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          if (stored === 'dark' || stored === 'light') {
+            document.documentElement.setAttribute('data-theme', stored);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{lang === 'zh' ? '跳到正文' : 'Skip to content'}</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href={`/${lang}/`}>
+          {lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang'}<span class="brand-suffix"
+            >{lang === 'zh' ? ' · 个人主页' : ' · personal site'}</span
+          >
+        </a>
+        <nav class="main-nav" aria-label={lang === 'zh' ? '主导航' : 'Main navigation'}>
+          {
+            (
+              [
+                ['about', `/${lang}/`],
+                ['cv', `/${lang}/cv/`],
+                ['research', `/${lang}/research/`],
+                ['blog', `/${lang}/blog/`],
+                ['contact', `/${lang}/contact/`],
+              ] as const
+            ).map(([key, href]) => (
+              <a
+                href={href}
+                aria-current={
+                  Astro.url.pathname === href ||
+                  (href !== `/${lang}/` && Astro.url.pathname.startsWith(href))
+                    ? 'page'
+                    : undefined
+                }
+              >
+                {dict.nav[key]}
+              </a>
+            ))
+          }
+        </nav>
+        <div class="header-tools">
+          <a
+            class="lang-switch"
+            href={alternatePath ?? `/${lang === 'zh' ? 'en' : 'zh'}/`}
+            hreflang={lang === 'zh' ? 'en' : 'zh'}
+            aria-label={dict.langSwitchLabel}
+          >
+            {lang === 'zh' ? 'EN' : '中文'}
+          </a>
+          <button class="theme-toggle" type="button" aria-label={dict.themeToggle} title={dict.themeToggle}>
+            <span class="theme-icon" aria-hidden="true">◐</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class:list={['container', { wide }]}>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>© {new Date().getFullYear()} {lang === 'zh' ? '张坤鹏' : 'Kunpeng Zhang'}</span>
+        <span>{dict.footerBuilt}</span>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var root = document.documentElement;
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        btn.addEventListener('click', function () {
+          var current =
+            root.getAttribute('data-theme') ||
+            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          var next = current === 'dark' ? 'light' : 'dark';
+          root.setAttribute('data-theme', next);
+          try {
+            localStorage.setItem('theme', next);
+          } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

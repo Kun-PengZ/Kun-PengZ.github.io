@@ -1,0 +1,51 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { formatDate, slugOf } from '../../../lib/content';
+import { t, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', (e) => !e.data.draft);
+  return posts.map((post) => ({
+    params: { lang: post.id.split('/')[0], slug: slugOf(post) },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const { Content } = await render(post);
+const alternate = `/${lang === 'zh' ? 'en' : 'zh'}/blog/${Astro.params.slug}/`;
+const published = formatDate(post.data.pubDate, lang);
+const updated = post.data.updated ? formatDate(post.data.updated, lang) : null;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${post.data.title} · ${dict.siteTitle}`}
+  description={post.data.description}
+  canonicalPath={`/${lang}/blog/${Astro.params.slug}/`}
+  alternatePath={alternate}
+>
+  <article>
+    <div class="article-head">
+      <h1>{post.data.title}</h1>
+      <div class="article-meta">
+        <time datetime={post.data.pubDate.toISOString()}>{published}</time>
+        {updated && <span>{dict.updatedOn} {updated}</span>}
+        {post.data.tags.length > 0 && (
+          <span>{post.data.tags.map((tag) => `#${tag}`).join(' ')}</span>
+        )}
+      </div>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    <p class="section-note">
+      <a class="more-link" href={`/${lang}/blog/`}>← {dict.backToBlog}</a>
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { site } from '../../data/site';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const title = dict.contactTitle;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} · ${dict.siteTitle}`}
+  canonicalPath={`/${lang}/contact/`}
+  alternatePath={`/${lang === 'zh' ? 'en' : 'zh'}/contact/`}
+>
+  <div class="article-head">
+    <h1>{title}</h1>
+    <p class="article-meta">{dict.contactIntro}</p>
+  </div>
+
+  <div class="cards">
+    <a class="card" href={`mailto:${site.email}`}>
+      <span class="card-kicker">{dict.email}</span>
+      <span class="card-title">{site.email}</span>
+    </a>
+    <a class="card" href={site.github} rel="me">
+      <span class="card-kicker">GitHub</span>
+      <span class="card-title">@Kun-PengZ</span>
+    </a>
+  </div>
+</BaseLayout>

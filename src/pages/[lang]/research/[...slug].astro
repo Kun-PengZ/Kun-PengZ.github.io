@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { kindLabel, slugOf } from '../../../lib/content';
+import { t, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const items = await getCollection('research', (e) => !e.data.draft);
+  return items.map((item) => ({
+    params: { lang: item.id.split('/')[0], slug: slugOf(item) },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const { Content } = await render(item);
+const alternate = `/${lang === 'zh' ? 'en' : 'zh'}/research/${Astro.params.slug}/`;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${item.data.title} · ${dict.siteTitle}`}
+  description={item.data.summary}
+  canonicalPath={`/${lang}/research/${Astro.params.slug}/`}
+  alternatePath={alternate}
+>
+  <article>
+    <div class="article-head">
+      <p class="card-kicker">{kindLabel[lang][item.data.kind]}</p>
+      <h1>{item.data.title}</h1>
+      <div class="article-meta">
+        {item.data.org && <span>{item.data.org}</span>}
+        {item.data.period && <span>{item.data.period}</span>}
+      </div>
+    </div>
+
+    <div class="prose">
+      <Content />
+    </div>
+
+    {
+      item.data.figures.length > 0 && (
+        <section>
+          <h2>{lang === 'zh' ? '图表' : 'Figures'}</h2>
+          <div class="cards">
+            {item.data.figures.map((figure) => (
+              <figure>
+                <img src={figure.src} alt={figure.caption} loading="lazy" />
+                <figcaption>{figure.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {
+      item.data.links.length > 0 && (
+        <section>
+          <h2>{lang === 'zh' ? '相关链接' : 'Links'}</h2>
+          <p class="pub-links">
+            {item.data.links.map((link) => (
+              <a href={link.url}>{link.label}</a>
+            ))}
+          </p>
+        </section>
+      )
+    }
+
+    <p class="section-note">
+      <a class="more-link" href={`/${lang}/research/`}>← {dict.backToResearch}</a>
+    </p>
+  </article>
+</BaseLayout>

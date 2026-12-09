@@ -1,0 +1,86 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { t, type Lang } from '../../i18n/ui';
+import { profile, site } from '../../data/site';
+import { getPosts, getResearch } from '../../lib/content';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'zh' } }, { params: { lang: 'en' } }];
+}
+
+const lang = Astro.params.lang as Lang;
+const dict = t(lang);
+const posts = (await getPosts(lang)).slice(0, 3);
+const research = (await getResearch(lang)).slice(0, 4);
+
+const alternative = `/${lang === 'zh' ? 'en' : 'zh'}/`;
+---
+
+<BaseLayout lang={lang} canonicalPath={`/${lang}/`} alternatePath={alternative}>
+  <section class="hero">
+    <div class="hero-body">
+      <h1>
+        {profile.name[lang]}
+        {lang === 'zh' && <span class="name-en">{profile.nameEn}</span>}
+      </h1>
+      <p class="role">{profile.role[lang]}</p>
+      <p class="affiliation">{profile.affiliation[lang]}</p>
+      <span class="status-badge">{dict.status}</span>
+      <p class="lede">{profile.lede[lang]}</p>
+      <nav class="hero-links" aria-label={dict.contactTitle}>
+        <a href={`mailto:${site.email}`}>{dict.email}</a>
+        <a href={site.github} rel="me">GitHub</a>
+        <a href={`/${lang}/rss.xml`}>RSS</a>
+      </nav>
+    </div>
+    <div class="hero-portrait">
+      <img
+        class="portrait"
+        src="/avatar.jpg"
+        alt={lang === 'zh' ? '张坤鹏的照片' : 'Portrait of Kunpeng Zhang'}
+        width="420"
+        height="525"
+      />
+    </div>
+  </section>
+
+  {
+    posts.length > 0 && (
+      <section>
+        <div class="section-head">
+          <h2>{dict.latestPosts}</h2>
+          <a class="more-link" href={`/${lang}/blog/`}>
+            {dict.allPosts} →
+          </a>
+        </div>
+        <div class="cards two">
+          {posts.map((post) => (
+            <PostCard post={post} lang={lang} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section>
+    <div class="section-head">
+      <h2>{dict.selectedWork}</h2>
+      <a class="more-link" href={`/${lang}/research/`}>
+        {dict.allResearch} →
+      </a>
+    </div>
+    {
+      research.length > 0 ? (
+        <div class="cards two">
+          {research.map((item) => (
+            <ResearchCard item={item} lang={lang} />
+          ))}
+        </div>
+      ) : (
+        <p class="empty">{dict.noResearch}</p>
+      )
+    }
+  </section>
+</BaseLayout>
