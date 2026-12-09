@@ -1,0 +1,72 @@
+---
+import { thesisFigures } from '../data/thesis-figures';
+import type { Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const prefix = lang === 'zh' ? '图' : 'Fig.';
+const closeLabel = lang === 'zh' ? '关闭' : 'Close';
+
+const captionOf = (f: (typeof thesisFigures)[number]) => (lang === 'zh' ? f.zh : f.en);
+---
+
+<div class="gallery">
+  {
+    thesisFigures.map((f) => (
+      <figure class="gallery-item">
+        <button
+          class="gallery-thumb"
+          type="button"
+          data-src={f.src}
+          data-caption={`${prefix} ${f.num} · ${captionOf(f)}`}
+          aria-label={`${prefix} ${f.num}`}
+        >
+          <img
+            src={f.src}
+            alt={captionOf(f)}
+            width={f.w}
+            height={f.h}
+            loading="lazy"
+            decoding="async"
+          />
+        </button>
+        <figcaption>
+          <span class="gallery-num">{prefix} {f.num}</span>
+          <span class="gallery-cap">{captionOf(f)}</span>
+        </figcaption>
+      </figure>
+    ))
+  }
+</div>
+
+<dialog class="lightbox" id="figure-lightbox">
+  <button class="lightbox-close" type="button" aria-label={closeLabel}>×</button>
+  <img src="" alt="" />
+  <p class="lightbox-caption"></p>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('figure-lightbox') as HTMLDialogElement | null;
+  if (dialog) {
+    const img = dialog.querySelector('img') as HTMLImageElement;
+    const cap = dialog.querySelector('.lightbox-caption') as HTMLElement;
+    const closeBtn = dialog.querySelector('.lightbox-close') as HTMLButtonElement;
+
+    document.querySelectorAll<HTMLButtonElement>('.gallery-thumb').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        img.src = btn.dataset.src ?? '';
+        img.alt = btn.dataset.caption ?? '';
+        cap.textContent = btn.dataset.caption ?? '';
+        dialog.showModal();
+      });
+    });
+
+    closeBtn.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+</script>

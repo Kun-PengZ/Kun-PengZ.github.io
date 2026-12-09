@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FigureGallery from '../../../components/FigureGallery.astro';
 import { kindLabel, slugOf } from '../../../lib/content';
 import { t, type Lang } from '../../../i18n/ui';
 
@@ -52,6 +53,20 @@ const alternate = `/${lang === 'zh' ? 'en' : 'zh'}/research/${Astro.params.slug}
               </figure>
             ))}
           </div>
+        </section>
+      )
+    }
+
+    {
+      item.data.gallery && (
+        <section>
+          <h2>{lang === 'zh' ? '全部图表' : 'All figures'}</h2>
+          <p class="section-note">
+            {lang === 'zh'
+              ? '论文中的 22 张插图，点击可放大。'
+              : 'All 22 figures from the thesis. Click to enlarge.'}
+          </p>
+          <FigureGallery lang={lang} />
         </section>
       )
     }

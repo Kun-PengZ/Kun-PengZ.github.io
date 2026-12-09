@@ -10,6 +10,7 @@ tags: [嫁接愈合, 转录组, 基因家族, 比较基因组]
 links:
   - label: 相关项目 · 芒果糖酸品质
     url: /zh/research/mango-sugar-acid/
+gallery: true
 figures:
   - src: /figures/gene-family-copy-number.png
     caption: 156 个植物物种中蔗糖与纤维素代谢相关基因家族成员的分布统计（SPS / AI / CIN / SUS / CESA / CEL）

@@ -65,6 +65,8 @@ draft: false
 
 ### 加一条成果
 
+论文详情页底部的「全部图表」由 `src/data/thesis-figures.ts` 驱动，图片放在 `public/figures/thesis/`。新增/替换插图时改那个文件即可，`gallery: true` 打开/关闭整块。
+
 `src/content/research/zh/xxx.md`，`kind` 可选 `thesis` / `project` / `tool`，`order` 控制排序，`figures` 里写插图，`links` 里写 DOI、代码仓库等。
 
 ### 改个人信息 / 简历
