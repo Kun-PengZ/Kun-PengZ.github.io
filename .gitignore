@@ -17,3 +17,4 @@ _sources/
 # macOS
 .DS_Store
 .gh-config/
+.gh-token
