@@ -28,7 +28,7 @@ const research = defineCollection({
     figures: z
       .array(z.object({ src: z.string(), caption: z.string() }))
       .default([]),
-    gallery: z.boolean().default(false),
+    gallery: z.enum(['thesis', 'mango']).optional(),
     draft: z.boolean().default(false),
   }),
 });

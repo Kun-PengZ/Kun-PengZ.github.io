@@ -1,21 +1,30 @@
 ---
-import { thesisFigures } from '../data/thesis-figures';
 import type { Lang } from '../i18n/ui';
+
+interface Figure {
+  num: string;
+  src: string;
+  zh: string;
+  en: string;
+  w: number;
+  h: number;
+}
 
 interface Props {
   lang: Lang;
+  items: Figure[];
 }
 
-const { lang } = Astro.props;
+const { lang, items } = Astro.props;
 const prefix = lang === 'zh' ? '图' : 'Fig.';
 const closeLabel = lang === 'zh' ? '关闭' : 'Close';
 
-const captionOf = (f: (typeof thesisFigures)[number]) => (lang === 'zh' ? f.zh : f.en);
+const captionOf = (f: Figure) => (lang === 'zh' ? f.zh : f.en);
 ---
 
 <div class="gallery">
   {
-    thesisFigures.map((f) => (
+    items.map((f) => (
       <figure class="gallery-item">
         <button
           class="gallery-thumb"

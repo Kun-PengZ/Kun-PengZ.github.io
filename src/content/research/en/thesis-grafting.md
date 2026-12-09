@@ -10,7 +10,7 @@ tags: [graft healing, transcriptomics, gene family, comparative genomics]
 links:
   - label: Related project · Mango sugar–acid quality
     url: /en/research/mango-sugar-acid/
-gallery: true
+gallery: thesis
 figures:
   - src: /figures/gene-family-copy-number.png
     caption: Distribution of sucrose- and cellulose-related gene family members across 156 plant species (SPS / AI / CIN / SUS / CESA / CEL)

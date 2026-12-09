@@ -2,6 +2,8 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import FigureGallery from '../../../components/FigureGallery.astro';
+import { thesisFigures } from '../../../data/thesis-figures';
+import { mangoFigures } from '../../../data/mango-figures';
 import { kindLabel, slugOf } from '../../../lib/content';
 import { t, type Lang } from '../../../i18n/ui';
 
@@ -18,6 +20,24 @@ const lang = Astro.params.lang as Lang;
 const dict = t(lang);
 const { Content } = await render(item);
 const alternate = `/${lang === 'zh' ? 'en' : 'zh'}/research/${Astro.params.slug}/`;
+
+const galleryData = {
+  thesis: thesisFigures,
+  mango: mangoFigures,
+} as const;
+const galleryItems = item.data.gallery ? galleryData[item.data.gallery] : [];
+const galleryTitle =
+  item.data.gallery === 'thesis'
+    ? (lang === 'zh' ? '全部图表' : 'All figures')
+    : (lang === 'zh' ? '项目图表' : 'Figures');
+const galleryNote =
+  item.data.gallery === 'thesis'
+    ? (lang === 'zh'
+        ? `${galleryItems.length} 张插图，点击可放大。`
+        : `All ${galleryItems.length} figures. Click to enlarge.`)
+    : (lang === 'zh'
+        ? `共 ${galleryItems.length} 张，点击可放大。`
+        : `${galleryItems.length} figures. Click to enlarge.`);
 ---
 
 <BaseLayout
@@ -60,13 +80,9 @@ const alternate = `/${lang === 'zh' ? 'en' : 'zh'}/research/${Astro.params.slug}
     {
       item.data.gallery && (
         <section>
-          <h2>{lang === 'zh' ? '全部图表' : 'All figures'}</h2>
-          <p class="section-note">
-            {lang === 'zh'
-              ? '论文中的 22 张插图，点击可放大。'
-              : 'All 22 figures from the thesis. Click to enlarge.'}
-          </p>
-          <FigureGallery lang={lang} />
+          <h2>{galleryTitle}</h2>
+          <p class="section-note">{galleryNote}</p>
+          <FigureGallery lang={lang} items={galleryItems} />
         </section>
       )
     }
