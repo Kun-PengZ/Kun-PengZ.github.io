@@ -65,12 +65,12 @@ export const projects = [
       zh: [
         '转录组分析：整理样本表达数据，筛选差异表达基因并做功能富集，锁定蔗糖与纤维素代谢通路。',
         '跨物种比较：基于 156 个植物基因组鉴定糖/纤维素代谢基因家族，构建系统发育关系并梳理进化特征。',
-        '核心基因挖掘：结合差异表达与家族分析聚焦纤维素酶基因 NbCELB2（GH9 家族）及其下游调控，配合实验验证其功能。',
+        '核心基因挖掘：结合差异表达与家族分析聚焦纤维素酶基因 NbGH9B3（GH9 家族）及其下游调控，配合实验验证其功能。',
       ],
       en: [
         'Transcriptomics: processed sample expression data, called differentially expressed genes, ran functional enrichment, and narrowed down sucrose / cellulose pathways.',
         'Cross-species comparison: identified sucrose and cellulose gene families across 156 plant genomes, built phylogenies and characterised family evolution.',
-        'Candidate discovery: combined differential expression and family analysis to focus on the cellulase gene NbCELB2 (GH9 family) and its downstream regulation, with experimental validation.',
+        'Candidate discovery: combined differential expression and family analysis to focus on the cellulase gene NbGH9B3 (GH9 family) and its downstream regulation, with experimental validation.',
       ],
     },
   },

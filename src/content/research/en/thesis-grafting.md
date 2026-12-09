@@ -1,6 +1,6 @@
 ---
 title: Sucrose and cellulose metabolism during graft healing in Nicotiana benthamiana
-summary: M.S. thesis. Histology, transcriptomics, gene-family analysis and gene editing combine to characterise sucrose/cellulose pathways in graft healing and pin down the cellulase gene NbCELB2.
+summary: M.S. thesis. Histology, transcriptomics, gene-family analysis and gene editing combine to characterise sucrose/cellulose pathways in graft healing and pin down the cellulase gene NbGH9B3.
 kind: thesis
 org: Huazhong Agricultural University · Agronomy (Crop Informatics)
 date: 2026-06-01
@@ -33,7 +33,7 @@ With ungrafted plants and day-1 grafts as controls, the graft junction at day 3 
 
 **3. Systematic identification of pathway genes**
 
-102 genes in the sucrose and cellulose pathways of *N. benthamiana* were identified and their expression patterns resolved. Sucrose genes (*NbSPSB2*, *NbSPSC*, *NbCWINC3*) and cellulose genes (*NbCESAF1*, *NbCELB1*, *NbCELB2*, *NbCELB5*) were broadly up-regulated, with *NbCELB2* rising continuously.
+102 genes in the sucrose and cellulose pathways of *N. benthamiana* were identified and their expression patterns resolved. Sucrose genes (*NbSPSB2*, *NbSPSC*, *NbCWINC3*) and cellulose genes (*NbCESAF1*, *NbCELB1*, *NbGH9B3*, *NbCELB5*) were broadly up-regulated, with *NbGH9B3* rising continuously.
 
 **4. Cross-species gene-family analysis**
 
@@ -41,7 +41,7 @@ Across 156 plant genomes, six families (SPS, AI, CIN, SUS, CESA, CEL) were analy
 
 **5. Functional validation of the core gene**
 
-GUS staining of the highly expressed cellulase gene *NbCELB2* (GH9 family) confirmed vascular-tissue expression, strong induction after grafting, peaking at day 3. Grafting wild-type rootstock to *NbCELB2* edited scions delayed the onset of xylem vessel rebuilding and significantly slowed both xylem and phloem reconnection.
+GUS staining of the highly expressed cellulase gene *NbGH9B3* (GH9 family) confirmed vascular-tissue expression, strong induction after grafting, peaking at day 3. Grafting wild-type rootstock to *NbGH9B3* edited scions delayed the onset of xylem vessel rebuilding and significantly slowed both xylem and phloem reconnection.
 
 ## Methods and tools
 
